@@ -8,7 +8,7 @@ Connect **Claude Desktop, Cursor, VS Code, Python, or n8n** to official U.S. **S
 ## Listings
 
 - **Official MCP Registry:** [`io.github.1170610033/sec-edgar-financials-mcp`](https://registry.modelcontextprotocol.io/v0/servers?search=sec-edgar)
-- **Glama:** submission under review (listing pending; badge will be added once approved).
+- **Glama MCP connector:** [![1170610033/sec-edgar-financials-mcp MCP connector](https://glama.ai/mcp/connectors/io.github.1170610033/sec-edgar-financials-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.1170610033/sec-edgar-financials-mcp)
 
 
 ## What You Get
