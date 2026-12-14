@@ -1,0 +1,106 @@
+{
+  "name": "Daily SEC Form 4 Insider Trading Alert (RapidAPI)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Daily SEC Form 4 Insider Trading Monitor\n\nAutomatically tracks executive & director open-market buys/sells for your US stock watchlist using the **SEC EDGAR Financials & Insider Trading API** on RapidAPI.\n\n### Setup (2 minutes)\n1. Get a free API key at: https://rapidapi.com/%E9%99%88%E4%BF%8A%E8%BE%B0/api/sec-edgar-financials-insider-trading-api\n2. Open the **Fetch SEC Form 4 Trades** HTTP Request node and replace `YOUR_RAPIDAPI_KEY` in the `x-rapidapi-key` header.\n3. Edit the ticker list in **Watchlist Tickers** (`NVDA`, `AAPL`, `MSFT`).\n4. Connect your preferred notification node (Slack, Telegram, Discord, or Email) to **Filter High-Value Trades**.",
+        "height": 320,
+        "width": 460
+      },
+      "id": "sticky-guide",
+      "name": "Setup Guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [180, 80]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 24
+            }
+          ]
+        }
+      },
+      "id": "schedule-trigger",
+      "name": "Daily Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 460]
+    },
+    {
+      "parameters": {
+        "jsCode": "const tickers = ['NVDA', 'AAPL', 'MSFT'];\nreturn tickers.map(ticker => ({ json: { ticker } }));"
+      },
+      "id": "watchlist-tickers",
+      "name": "Watchlist Tickers",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [460, 460]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://sec-edgar-financials-insider-trading-api.p.rapidapi.com/v1/insider-trades",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "ticker",
+              "value": "={{ $json.ticker }}"
+            },
+            {
+              "name": "limit",
+              "value": "5"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-rapidapi-host",
+              "value": "sec-edgar-financials-insider-trading-api.p.rapidapi.com"
+            },
+            {
+              "name": "x-rapidapi-key",
+              "value": "YOUR_RAPIDAPI_KEY"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "fetch-form4",
+      "name": "Fetch SEC Form 4 Trades",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [700, 460]
+    },
+    {
+      "parameters": {
+        "jsCode": "const alerts = [];\nfor (const item of $input.all()) {\n  const d = item.json;\n  for (const filing of d.insiderFilings || []) {\n    for (const tx of filing.transactions || []) {\n      if ((tx.transactionCode === 'P' || tx.transactionCode === 'S') && (tx.totalValueUsd || 0) >= 100000) {\n        alerts.push({\n          json: {\n            ticker: d.ticker,\n            companyName: d.companyName,\n            filingDate: filing.filingDate,\n            insiderName: filing.insiderName,\n            role: filing.roles?.officerTitle || (filing.roles?.isDirector ? 'Director' : 'Insider'),\n            action: tx.transactionType,\n            shares: tx.shares,\n            pricePerShare: tx.pricePerShare,\n            totalValueUsd: tx.totalValueUsd,\n            secUrl: filing.filingIndexUrl\n          }\n        });\n      }\n    }\n  }\n}\nreturn alerts;"
+      },
+      "id": "filter-trades",
+      "name": "Filter High-Value Trades",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [940, 460]
+    }
+  ],
+  "connections": {
+    "Daily Schedule Trigger": {
+      "main": [[{ "node": "Watchlist Tickers", "type": "main", "index": 0 }]]
+    },
+    "Watchlist Tickers": {
+      "main": [[{ "node": "Fetch SEC Form 4 Trades", "type": "main", "index": 0 }]]
+    },
+    "Fetch SEC Form 4 Trades": {
+      "main": [[{ "node": "Filter High-Value Trades", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
