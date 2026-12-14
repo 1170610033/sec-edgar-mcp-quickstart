@@ -33,9 +33,7 @@ Connect **Claude Desktop, Cursor, VS Code, Python, or n8n** to official U.S. **S
       "command": "npx",
       "args": [
         "mcp-remote",
-        "https://mcp.rapidapi.com",
-        "--header",
-        "x-api-host: sec-edgar-financials-insider-trading-api.p.rapidapi.com",
+        "https://sec-edgar-financials-api.chenjunchen57.workers.dev/mcp",
         "--header",
         "x-api-key: YOUR_RAPIDAPI_KEY"
       ]

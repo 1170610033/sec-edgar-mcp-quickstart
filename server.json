@@ -7,18 +7,12 @@
     "url": "https://github.com/1170610033/sec-edgar-mcp-quickstart",
     "source": "github"
   },
-  "version": "1.0.0",
+  "version": "1.0.1",
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://mcp.rapidapi.com",
+      "url": "https://sec-edgar-financials-api.chenjunchen57.workers.dev/mcp",
       "headers": [
-        {
-          "name": "x-api-host",
-          "description": "RapidAPI host for the SEC EDGAR API",
-          "isRequired": true,
-          "isSecret": false
-        },
         {
           "name": "x-api-key",
           "description": "Your RapidAPI application key",
