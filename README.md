@@ -5,6 +5,12 @@ Connect **Claude Desktop, Cursor, VS Code, Python, or n8n** to official U.S. **S
 - **RapidAPI Hub (Free Basic Tier + MCP Ready):** [Subscribe & Get API Key](https://rapidapi.com/%E9%99%88%E4%BF%8A%E8%BE%B0/api/sec-edgar-financials-insider-trading-api)
 - **Zero SEC XBRL / CIK / XML boilerplate:** Pass a stock ticker (`NVDA`, `AAPL`, `MSFT`) instead of 10-digit CIKs, raw 15MB XBRL dumps, or Form 4 XML.
 
+## Listings
+
+- **Official MCP Registry:** [`io.github.1170610033/sec-edgar-financials-mcp`](https://registry.modelcontextprotocol.io/v0/servers?search=sec-edgar)
+- **Glama MCP server listing:** [![1170610033/sec-edgar-mcp-quickstart MCP server](https://glama.ai/mcp/servers/1170610033/sec-edgar-mcp-quickstart/badges/score.svg)](https://glama.ai/mcp/servers/1170610033/sec-edgar-mcp-quickstart)
+
+
 ## What You Get
 
 | Endpoint | What It Returns |
